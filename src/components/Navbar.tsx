@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Download, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Menu, X } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { Logo } from './Logo';
 import { SITE } from '../data/site';
@@ -8,12 +8,10 @@ export type Route = 'home' | 'docs' | 'downloads';
 
 interface NavbarProps {
   route: Route;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
   onNavigate: (hash: string) => void;
 }
 
-export function Navbar({ route, theme, onToggleTheme, onNavigate }: NavbarProps) {
+export function Navbar({ route, onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const go = (hash: string) => {
@@ -84,18 +82,9 @@ export function Navbar({ route, theme, onToggleTheme, onNavigate }: NavbarProps)
         <div className="nav-actions">
           <button
             type="button"
-            className="icon-btn"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-          >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-
-          <button
-            type="button"
             className="icon-btn mobile-menu-btn"
             onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
             aria-label="Toggle navigation menu"
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}

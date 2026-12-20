@@ -22,29 +22,8 @@ function parseHash(rawHash: string): ParsedRoute {
   return { route: 'home', docSlug: 'overview' };
 }
 
-function getInitialTheme(): 'dark' | 'light' {
-  try {
-    const saved = window.localStorage.getItem('vantage-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // Ignore storage errors
-  }
-  return 'dark';
-}
-
 export function App() {
   const [parsed, setParsed] = useState<ParsedRoute>(() => parseHash(window.location.hash));
-  const [theme, setTheme] = useState<'dark' | 'light'>(getInitialTheme);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      window.localStorage.setItem('vantage-theme', theme);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [theme]);
-
   useEffect(() => {
     const onHashChange = () => {
       setParsed(parseHash(window.location.hash));
@@ -66,8 +45,6 @@ export function App() {
     <div className="app-shell">
       <Navbar
         route={parsed.route}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onNavigate={handleNavigate}
       />
 
