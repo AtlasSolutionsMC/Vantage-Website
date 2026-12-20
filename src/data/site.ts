@@ -1,5 +1,5 @@
 export const SITE = {
-  name: 'VantageMC',
+  name: 'Vantage',
   tagline: 'A fork of Pumpkin built in Rust',
   version: '0.3.0+26.4.1-26.70',
   mcVersion: '26.4.1',

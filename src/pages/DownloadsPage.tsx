@@ -25,7 +25,7 @@ export function DownloadsPage({ onNavigate }: DownloadsPageProps) {
         <div className="container">
           <h1>Downloads</h1>
           <p>
-            Choose a VantageMC branch to build from source. Prebuilt binaries can be tracked on
+            Choose a Vantage branch to build from source. Prebuilt binaries can be tracked on
             GitHub Releases.
           </p>
         </div>
@@ -53,7 +53,7 @@ export function DownloadsPage({ onNavigate }: DownloadsPageProps) {
             <div className="download-card-top">
               <div>
                 <h2 style={{ margin: '0 0 6px', fontSize: '1.45rem', letterSpacing: '-0.02em' }}>
-                  VantageMC <code>{active.label}</code>
+                  Vantage <code>{active.label}</code>
                 </h2>
                 <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.96rem' }}>
                   {active.description}
@@ -126,7 +126,7 @@ export function DownloadsPage({ onNavigate }: DownloadsPageProps) {
           <div className="card">
             <h3 style={{ marginBottom: 6 }}>Need the upstream reference?</h3>
             <p>
-              VantageMC is based on Pumpkin. You can inspect upstream commits, issues, and
+              Vantage is based on Pumpkin. You can inspect upstream commits, issues, and
               releases at{' '}
               <a
                 href={SITE.upstreamUrl}

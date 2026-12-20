@@ -32,9 +32,8 @@ export function Navbar({ route, theme, onToggleTheme, onNavigate }: NavbarProps)
             go('#/');
           }}
         >
-          <Logo size={28} />
+          <Logo size={34} />
           <span>{SITE.name}</span>
-          <span className="brand-tag">Rust</span>
         </a>
 
         <nav className="nav-links" aria-label="Main navigation">

@@ -72,7 +72,7 @@ export function App() {
       />
 
       <main className="main-content">
-        {parsed.route === 'home' && <HomePage onNavigate={handleNavigate} />}
+        {parsed.route === 'home' && <HomePage />}
         {parsed.route === 'docs' && (
           <DocsPage slug={parsed.docSlug} onNavigate={handleNavigate} />
         )}
