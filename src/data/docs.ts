@@ -29,14 +29,14 @@ export const DOC_PAGES: DocPage[] = [
     slug: 'overview',
     group: 'Getting Started',
     title: 'Overview',
-    lead: 'Vantage is a fork of Pumpkin — a Minecraft server written from scratch in Rust — focused on vanilla Java Edition parity and inventory integrity.',
+    lead: 'Vantage is a fork of Pumpkin — a Minecraft server written from scratch in Rust — focused on vanilla Java Edition parity, efficiency, and reliability.',
     sections: [
       {
         heading: 'What is Vantage?',
         blocks: [
           {
             type: 'paragraph',
-            text: 'Vantage is a fork of Pumpkin (Pumpkin-MC/Pumpkin). It keeps Pumpkin’s multi-threaded Rust architecture while prioritizing bug fixes and behavioral alignment with the official Minecraft Java Edition server.',
+            text: 'Vantage builds on upstream Pumpkin (Pumpkin-MC/Pumpkin). It preserves Pumpkin’s multi-threaded Rust architecture while landing staged improvements across gameplay parity, inventory integrity, redstone/block physics, and entity AI & spawning.',
           },
           {
             type: 'callout',
@@ -56,7 +56,7 @@ export const DOC_PAGES: DocPage[] = [
               ['Networking & I/O', 'Tokio (async)', 'Low-latency packet handling, disk I/O, and plugin events'],
               ['World & Lighting', 'Rayon (parallel)', 'CPU-bound chunk generation, lighting, and parallel work'],
               ['Game Logic', 'Synchronous tick', 'Blocks, items, entities, inventory, and AI run deterministically per tick'],
-              ['Plugins', 'WASM (Wasmtime) & Native', 'Extensible plugin API dual-licensed under MIT / Apache-2.0'],
+              ['Plugins', 'WASM (Wasmtime, WIT 0.2) & Native', 'Extensible plugin API dual-licensed under MIT / Apache-2.0'],
             ],
           },
         ],
@@ -67,9 +67,9 @@ export const DOC_PAGES: DocPage[] = [
           {
             type: 'list',
             items: [
-              'Java Edition target version: 26.4.1 (tracked in workspace version 0.3.0+26.4.1-26.70).',
+              'Java Edition target version: 26.4.1 (workspace version 0.3.0+26.4.1-26.70).',
               'Bedrock Edition support is inherited from Pumpkin and remains a work in progress.',
-              'Bukkit, Spigot, Paper, and Fabric plugins are not supported; Vantage uses Pumpkin’s native and WebAssembly plugin APIs.',
+              'Current plugins use Pumpkin’s native Rust and WebAssembly APIs. Future support for Java plugins declaring folia: true is planned for exploration.',
             ],
           },
         ],
@@ -89,19 +89,19 @@ export const DOC_PAGES: DocPage[] = [
             type: 'list',
             items: [
               'Rust toolchain matching rust-toolchain.toml (rust-version 1.97, edition 2024).',
-              'Git for cloning the repository and switching between branches.',
+              'Git for cloning the repository and switching between phase branches.',
               'A C/C++ linker (Visual Studio Build Tools on Windows, build-essential on Debian/Ubuntu, or Xcode CLI tools on macOS).',
             ],
           },
         ],
       },
       {
-        heading: 'Clone & Build',
+        heading: 'Clone & Build (Latest Branch)',
         blocks: [
           {
             type: 'code',
             title: 'Terminal',
-            code: `git clone https://github.com/AtlasSolutionsMC/Vantage.git
+            code: `git clone -b feature/entity-ai-spawning https://github.com/AtlasSolutionsMC/Vantage.git
 cd Vantage
 cargo build --release`,
           },
@@ -112,12 +112,12 @@ cargo build --release`,
         ],
       },
       {
-        heading: 'Checking Out Feature Branches',
+        heading: 'Base Branch (Upstream-Synced)',
         blocks: [
           {
             type: 'code',
-            title: 'Optional — Build the inventory integrity branch',
-            code: `git clone -b feature/inventory-integrity https://github.com/AtlasSolutionsMC/Vantage.git
+            title: 'Build master',
+            code: `git clone https://github.com/AtlasSolutionsMC/Vantage.git
 cd Vantage
 cargo build --release`,
           },
@@ -179,14 +179,14 @@ cargo test`,
     slug: 'gameplay-parity',
     group: 'Vantage Improvements',
     title: 'Gameplay Parity',
-    lead: 'Changes in Vantage that bring tick scheduling, raids, redstone, and block interactions closer to vanilla Java Edition.',
+    lead: 'Phase 1 changes that bring tick scheduling, raids, block interactions, and sleep rules closer to vanilla Java Edition.',
     sections: [
       {
         heading: 'Branch: feature/vanilla-gameplay-parity',
         blocks: [
           {
             type: 'paragraph',
-            text: 'The vanilla gameplay parity work focuses on subtle behavioral mismatches between Pumpkin and the official Java Edition server:',
+            text: 'Phase 1 addresses subtle behavioral mismatches between Pumpkin and the official Java Edition server:',
           },
           {
             type: 'list',
@@ -202,11 +202,11 @@ cargo test`,
         ],
       },
       {
-        heading: 'Scope of Changes',
+        heading: 'Key Modules',
         blocks: [
           {
             type: 'table',
-            headers: ['Area', 'Key Modules'],
+            headers: ['Area', 'Modules'],
             rows: [
               ['Tick Rate', 'command/commands/tick.rs, server/tick_rate_manager.rs, pumpkin-world/src/level.rs'],
               ['Raids', 'world/raid.rs, entity/effect/bad_omen.rs, entity/living.rs'],
@@ -222,35 +222,155 @@ cargo test`,
     slug: 'inventory-integrity',
     group: 'Vantage Improvements',
     title: 'Inventory Integrity',
-    lead: 'Hardening item handling across inventory clicks, crafting, furnace cooking, dispensers, recipe placement, and player death.',
+    lead: 'Phase 2 hardens item handling across clicks, crafting, cooking, dispensers, recipe unlocks, and player death.',
     sections: [
       {
         heading: 'Branch: feature/inventory-integrity',
         blocks: [
           {
             type: 'paragraph',
-            text: 'Stacked on top of feature/vanilla-gameplay-parity, this branch focuses on preventing item loss, duplication, or inconsistent state during common container operations.',
+            text: 'Stacked on top of Phase 1, this branch focuses on preventing item loss, duplication, and stale container state:',
           },
           {
             type: 'list',
             items: [
-              'Screen handler & crafting: preserves items correctly across clicks, crafting grids, and player inventory screen handlers.',
+              'Screen handlers & crafting: preserves items correctly across clicks, crafting grids, generic containers, and player inventory slots.',
               'Cooking: guards furnace-like block entity fuel/smelt state transitions against item loss.',
               'Dispensers: protects dispenser item dispensing and callback execution from overwriting or dropping stacks unexpectedly.',
-              'Recipe placement: safer Java Edition recipe placement helper logic for crafting grids.',
-              'Death retention: improves item retention handling when a player dies.',
+              'Recipe book persistence: adds player recipe book storage, ghost recipe display packets, knowledge book handling, and /recipe command updates.',
+              'Stale closes & death retention: safely handles stale Java/Bedrock container closes and improves item retention on death.',
+              'Regression tests: adds container_death_tests.rs covering concurrent transfers and death handling, and bumps native plugin API to 16.',
             ],
           },
         ],
       },
       {
-        heading: 'Ongoing Work',
+        heading: 'Key Modules',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Area', 'Modules'],
+            rows: [
+              ['Recipe Book', 'entity/player/recipe_book.rs, server/recipe.rs, command/commands/recipe.rs, recipe_book_add.rs'],
+              ['Containers', 'screen_handler.rs, generic_container_screen_handler.rs, slot.rs, player_inventory.rs'],
+              ['Tests', 'entity/player/container_death_tests.rs'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'redstone-physics',
+    group: 'Vantage Improvements',
+    title: 'Redstone & Block Physics',
+    lead: 'Phase 3 aligns redstone circuits, pistons, falling blocks, TNT explosions, and fluid flow with Java Edition.',
+    sections: [
+      {
+        heading: 'Branch: feature/redstone-block-physics',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Built on top of Phase 2 and merged with upstream Pumpkin security hardening (packet and plugin validation #5134):',
+          },
+          {
+            type: 'list',
+            items: [
+              'Redstone circuits: updates redstone wire, torches, repeaters, observers, dispensers, and neighbor updater ordering.',
+              'Pistons & moving blocks: refines piston extension/retraction, piston block entities, and moving block chunk tracking.',
+              'Falling blocks & TNT: improves falling block physics, fire ignition sources, TNT priming, and explosion calculation.',
+              'Fluids: expands fluid physics, lava flow, pathfinding, and bucket interactions.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Key Modules',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Area', 'Modules'],
+            rows: [
+              ['Redstone', 'redstone_wire.rs, redstone_torch.rs, repeater.rs, observer.rs, dispenser.rs'],
+              ['Pistons', 'piston/mod.rs, piston/piston.rs, entities/piston.rs, moving_block_chunks.rs'],
+              ['Explosions & Falling', 'falling.rs, entity/falling.rs, tnt.rs, entity/tnt.rs, world/explosion.rs'],
+              ['Fluids', 'fluid/physics.rs, fluid/flowing_trait.rs, fluid/lava.rs, fluid/pathfinder.rs, bucket.rs'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'entity-ai-spawning',
+    group: 'Vantage Improvements',
+    title: 'Entity AI & Spawning',
+    lead: 'Phase 4 improves mob spawners, natural spawning, pathfinding, villager brain/POI behaviors, and WIT 0.2 compatibility.',
+    sections: [
+      {
+        heading: 'Branch: feature/entity-ai-spawning',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The current active branch builds on Phases 1–3 with extensive entity AI, spawning, lifecycle, and plugin-compatibility work:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Spawners: major improvements to mob spawners, trial spawners, minecart spawners, and natural world spawning rules.',
+              'Villager & Brain AI: updates POI acquisition/validation, profession assignment, resting in beds, harvesting farmland, and working at composters.',
+              'Goals & Pathfinding: refines goal selection, target tracking, amphibious/fly/walk node evaluators, and core pathfinding.',
+              'Testing & Quality: adds entity_lifecycle_tests.rs, tests/ai_benchmark.rs, and Clippy helper refactors.',
+              'WASM Compatibility: preserves recipe packet compatibility and ignition sources on WIT 0.2.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Key Modules',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Area', 'Modules'],
+            rows: [
+              ['Spawning', 'mob_spawner.rs, trial_spawner.rs, minecart/spawner.rs, world/natural_spawner.rs'],
+              ['Brain & AI', 'entity/ai/brain/mod.rs, job_site/*.rs, work/*.rs, active_target.rs, goal_selector.rs'],
+              ['Pathfinding', 'pathfinder/mod.rs, amphibious_node_evaluator.rs, fly_node_evaluator.rs, walk_node_evaluator.rs'],
+              ['Tests & WASM', 'entity_lifecycle_tests.rs, tests/ai_benchmark.rs, pumpkin-wasm-host/src/recipe_packets.rs'],
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'roadmap',
+    group: 'Vantage Improvements',
+    title: 'Project Goals & Roadmap',
+    lead: 'Long-term direction for Vantage beyond upstream Pumpkin parity.',
+    sections: [
+      {
+        heading: 'Core Goals',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Vanilla Java Gameplay: match Minecraft Java Edition mechanics closely with regression tests for behavior and timing.',
+              'Efficiency: measure and improve CPU usage, memory consumption, tick latency, and world storage without altering gameplay behavior.',
+              'Java Plugin Compatibility (Planned): explore future support for Java plugins declaring folia: true, depending on each plugin’s API and threading usage.',
+              'Built-in Anti-Cheat — AltasAC (Planned): plan to develop AltasAC as a bundled plugin based on Grim, focusing on reducing ESP/wallhack effectiveness and unnecessary exposure of other players’ info.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Note on Planned Features',
         blocks: [
           {
             type: 'callout',
             variant: 'info',
-            title: 'Recipe Book & Advancements',
-            text: 'Active development continues on full recipe book synchronization, ghost recipe packets, knowledge book unlocking, and container death regression tests.',
+            title: 'Status',
+            text: 'Java plugin compatibility (folia: true) and AltasAC are planned goals, not yet available in current builds.',
           },
         ],
       },
@@ -273,7 +393,7 @@ cargo test`,
             type: 'list',
             items: [
               'Disable unnecessary features to reduce overhead on specialized servers.',
-              'In Vantage’s parity branch, April Fools chat changes are disabled by default.',
+              'In Vantage’s parity branches, April Fools chat changes are disabled by default.',
               'Chunk storage formats supported by upstream Pumpkin include Vanilla, Linear, and Pump.',
             ],
           },
@@ -285,7 +405,7 @@ cargo test`,
     slug: 'plugins',
     group: 'Server & Ecosystem',
     title: 'Plugins (WASM & Native)',
-    lead: 'Extend Vantage using Pumpkin’s WebAssembly Component Model (WASI) and native Rust plugin APIs.',
+    lead: 'Extend Vantage using Pumpkin’s WebAssembly Component Model (WIT 0.2 / WASI) and native Rust plugin APIs.',
     sections: [
       {
         heading: 'Dual-Licensed Plugin API',
@@ -298,20 +418,20 @@ cargo test`,
             type: 'list',
             items: [
               'Powered by Wasmtime with Component Model and WASI P3 support.',
-              'Sandboxed WASM execution isolates plugin faults from the core server.',
-              'Native Rust plugin support is also available through the workspace runtime.',
+              'Phase 4 preserves recipe packet compatibility and ignition sources on WIT 0.2.',
+              'Native Rust plugin support is available (API version 16 in Phase 2+).',
             ],
           },
         ],
       },
       {
-        heading: 'Important Note',
+        heading: 'Java Plugins',
         blocks: [
           {
             type: 'callout',
             variant: 'warning',
-            title: 'No Bukkit / Paper / Fabric Plugins',
-            text: 'Because Vantage is written entirely in Rust without a JVM, Java plugins (.jar) for Bukkit, Spigot, Paper, or Fabric cannot run on Vantage.',
+            title: 'Not Currently Supported (Planned Exploration)',
+            text: 'Java plugins (.jar) for Bukkit, Spigot, Paper, or Fabric cannot run on Vantage today. Future exploration of Java plugins declaring folia: true is listed in Project Goals.',
           },
         ],
       },

@@ -852,21 +852,35 @@ button {
 .differences h2 { font-size: clamp(1.7rem,3vw,2.4rem); letter-spacing: -.05em; margin: 0 0 26px; line-height: 1.2; }
 .differences article { display: grid; grid-template-columns: 36% 1fr; border-top: 1px solid var(--border); padding: 28px 0; }
 .differences h3 { font-size: 1.35rem; margin: 0; letter-spacing: -.035em; }
+.phase-label { display: inline-block; margin-top: 6px; font-size: .78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
 .differences article p { margin: 0 0 10px; }
 .differences article div > a { color: var(--accent); font: .86rem monospace; overflow-wrap: anywhere; }
+.differences-note { margin-top: 12px; }
 .differences a:hover { text-decoration: underline; }
+.goals { border-top: 1px solid var(--border); padding: 60px 0 72px; }
+.goals h2 { font-size: clamp(1.7rem,3vw,2.4rem); letter-spacing: -.05em; margin: 0 0 28px; line-height: 1.2; }
+.goals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.goal-item { border-top: 1px solid var(--border); padding-top: 18px; }
+.goal-heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.goal-item h3 { margin: 0; font-size: 1.12rem; letter-spacing: -.02em; }
+.goal-status { font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 999px; padding: 2px 8px; }
+.goal-item p { margin: 0; color: var(--text-secondary); font-size: .98rem; line-height: 1.7; }
+.eco-strip { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 18px 36px; }
+.eco-item { display: flex; flex-direction: column; gap: 2px; }
+.eco-item span { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.eco-item strong { font-size: .95rem; font-weight: 600; color: var(--text); }
 @media(max-width: 900px) {
   .landscape { padding-block: 60px; }
   .landscape .btn { padding-inline: 12px; }
   .nav-links svg { display: none; }
 }
 @media(max-width: 740px) {
-  .landscape, .differences article { grid-template-columns: 100%; gap: 14px; }
+  .landscape, .differences article, .goals-grid { grid-template-columns: 100%; gap: 14px; }
   .landscape { padding-block: 40px 16px; }
   .landscape img { max-width: 380px; justify-self: center; }
   .landscape h1 { font-size: clamp(3.5rem,16vw,5rem); margin-bottom: 14px; }
   .landscape p, .differences p { font-size: 1rem; }
-  .differences { padding-block: 40px; }
+  .differences, .goals { padding-block: 40px; }
   .start-links { gap: 8px; margin-top: 22px; }
   .start-links .btn { padding-inline: 10px; font-size: .85rem; }
   .branch-tab, .download-card { overflow-wrap: anywhere; }
