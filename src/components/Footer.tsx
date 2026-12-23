@@ -45,6 +45,9 @@ export function Footer({ onNavigate }: FooterProps) {
           <a href={SITE.githubUrl} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a href={SITE.discordUrl} target="_blank" rel="noreferrer">
+            Discord
+          </a>
           <a href={SITE.upstreamUrl} target="_blank" rel="noreferrer">
             Upstream Pumpkin
           </a>

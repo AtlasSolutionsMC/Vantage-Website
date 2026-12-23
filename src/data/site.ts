@@ -8,6 +8,7 @@ export const SITE = {
   githubUrl: 'https://github.com/AtlasSolutionsMC/Vantage',
   releasesUrl: 'https://github.com/AtlasSolutionsMC/Vantage/releases',
   issuesUrl: 'https://github.com/AtlasSolutionsMC/Vantage/issues',
+  discordUrl: 'https://dsc.gg/atlaslauncher',
   upstreamUrl: 'https://github.com/Pumpkin-MC/Pumpkin',
   cloneCommand: 'git clone https://github.com/AtlasSolutionsMC/Vantage.git',
   buildCommand: `git clone https://github.com/AtlasSolutionsMC/Vantage.git
@@ -17,6 +18,7 @@ cargo build --release`,
 
 export interface BranchInfo {
   id:
+    | 'feature/folia-native-regions'
     | 'feature/entity-ai-spawning'
     | 'feature/redstone-block-physics'
     | 'feature/inventory-integrity'
@@ -32,9 +34,26 @@ export interface BranchInfo {
 
 export const BRANCHES: BranchInfo[] = [
   {
+    id: 'feature/folia-native-regions',
+    label: 'feature/folia-native-regions',
+    badge: 'Latest · In development',
+    isDev: true,
+    description:
+      'The most advanced branch: all gameplay parity phases plus Folia-style regionized multithreading and the PatchBukkit Java plugin bridge, currently in verification.',
+    highlights: [
+      'Includes Phases 1–4 gameplay, inventory, redstone, and entity AI work',
+      'Region task scheduler: world ticking split into parallel regions, Folia-style',
+      'PatchBukkit bridge bringing Folia-style Java plugin support — in development',
+      'WIT 0.2 plugin scheduler API for WASM plugins',
+    ],
+    command: `git clone -b feature/folia-native-regions https://github.com/AtlasSolutionsMC/Vantage.git
+cd Vantage
+cargo build --release`,
+  },
+  {
     id: 'feature/entity-ai-spawning',
     label: 'feature/entity-ai-spawning',
-    badge: 'Latest · Phase 4',
+    badge: 'Phase 4',
     isDev: true,
     description:
       'Latest stacked branch including all gameplay, inventory, and redstone/physics fixes plus entity AI, pathfinding, spawning, and lifecycle work.',
@@ -178,10 +197,16 @@ export const PROJECT_GOALS: ProjectGoal[] = [
       'Measure and improve CPU usage, memory consumption, tick latency, and world storage without changing gameplay behavior.',
   },
   {
-    title: 'Java plugin compatibility',
-    status: 'Planned',
+    title: 'Regionized multithreading',
+    status: 'In development',
     description:
-      'Explore future support for Java plugins that declare folia: true, depending on the APIs and threading behavior each plugin uses.',
+      'Tick world regions in parallel Folia-style through the region task scheduler, raising capacity for crowded servers.',
+  },
+  {
+    title: 'Java plugin compatibility',
+    status: 'In development',
+    description:
+      'The PatchBukkit bridge explores running Folia-style Java plugins (folia: true) on Vantage.',
   },
   {
     title: 'Built-in anti-cheat (AltasAC)',
@@ -195,6 +220,7 @@ export const ECOSYSTEM_ITEMS = [
   { label: 'Java Edition', value: '26.4.1' },
   { label: 'Bedrock Edition', value: 'W.I.P' },
   { label: 'Runtime', value: 'Rust · Tokio · Rayon' },
+  { label: 'Threading', value: 'Regionized (Folia-style)' },
   { label: 'Plugins', value: 'WASM (WIT 0.2) & Native' },
   { label: 'Proxies', value: 'Velocity · BungeeCord · BungeeGuard' },
   { label: 'License', value: 'GPL-3.0' },

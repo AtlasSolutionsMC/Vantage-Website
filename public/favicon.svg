@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
- <path fill="#9973ed" d="M1 5h9v8h7v8h4v13h-8v-7H7v-8H1z"/>
- <path fill="#c7acff" d="M35 5h-9v8h-7v8h-5v6h9v-5h6v-8h6z"/>
- <path fill="#ee93bf" d="M14 2h8v7h-8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="v-left" x1="15%" y1="15%" x2="45%" y2="85%">
+      <stop offset="0%" stop-color="#F4011B" />
+      <stop offset="50%" stop-color="#A4011A" />
+      <stop offset="100%" stop-color="#780116" />
+    </linearGradient>
+    <linearGradient id="v-right" x1="88%" y1="12%" x2="46%" y2="90%">
+      <stop offset="0%" stop-color="#FC6100" />
+      <stop offset="52%" stop-color="#F52409" />
+      <stop offset="100%" stop-color="#BA011B" />
+    </linearGradient>
+  </defs>
+  <polygon points="3,15.6 27.7,15.6 48.6,51.5 36.3,72.7" fill="url(#v-left)" />
+  <polygon points="72.3,15.6 97,15.6 57.3,84.4 42.3,84.4 37.8,75.9" fill="url(#v-right)" />
 </svg>

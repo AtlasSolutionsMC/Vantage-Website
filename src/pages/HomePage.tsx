@@ -1,4 +1,4 @@
-import { BookOpen, Download, GitBranch } from 'lucide-react';
+import { BookOpen, Download, GitBranch, MessageCircle } from 'lucide-react';
 import { ECOSYSTEM_ITEMS, PHASES, PROJECT_GOALS, SITE } from '../data/site';
 
 export function HomePage() {
@@ -21,10 +21,20 @@ export function HomePage() {
               <BookOpen size={18} />
               Read docs
             </a>
+            <a
+              className="btn btn-secondary"
+              href={SITE.discordUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={18} />
+              Join Discord
+            </a>
           </div>
           <small>
             <GitBranch size={15} />
-            In development &middot; Java Edition {SITE.mcVersion} &middot; Phase 4 active
+            In development &middot; Java Edition {SITE.mcVersion} &middot; Folia-style regions in
+            development
           </small>
         </div>
         <img

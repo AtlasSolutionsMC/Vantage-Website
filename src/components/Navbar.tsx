@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Download, ExternalLink, Menu, X } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Menu, MessageCircle, X } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { Logo } from './Logo';
 import { SITE } from '../data/site';
@@ -77,6 +77,15 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
             GitHub
             <ExternalLink size={12} />
           </a>
+          <a
+            href={SITE.discordUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="nav-link"
+          >
+            <MessageCircle size={15} />
+            Discord
+          </a>
         </nav>
 
         <div className="nav-actions">
@@ -134,6 +143,15 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
           <GitHubIcon size={15} />
           GitHub
           <ExternalLink size={12} />
+        </a>
+        <a
+          href={SITE.discordUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="nav-link"
+        >
+          <MessageCircle size={15} />
+          Discord
         </a>
       </div>
     </header>
