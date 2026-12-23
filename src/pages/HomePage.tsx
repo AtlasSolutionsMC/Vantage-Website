@@ -65,7 +65,7 @@ export function HomePage() {
             </article>
           ))}
           <p className="differences-note">
-            To try every fix so far, <a href="#/downloads">build the entity AI branch</a>. Back up
+            To try every fix so far, <a href="#/downloads">build the regionized branch</a>. Back up
             your world before testing.
           </p>
         </div>

@@ -22,6 +22,7 @@ export const DOC_GROUPS = [
   'Getting Started',
   'Vantage Improvements',
   'Server & Ecosystem',
+  'Reference',
 ] as const;
 
 export const DOC_PAGES: DocPage[] = [
@@ -71,10 +72,11 @@ export const DOC_PAGES: DocPage[] = [
           {
             type: 'list',
             items: [
-              'Java Edition target version: 26.4.1 (workspace version 0.3.0+26.4.1-26.70).',
+              'Java Edition: exactly one protocol version — 26.4.1 (CURRENT_MC_VERSION and LOWEST_SUPPORTED_MC_VERSION are identical). Older or newer clients cannot join directly.',
               'Bedrock Edition support is inherited from Pumpkin and remains a work in progress.',
               'Current plugins use Pumpkin’s native Rust and WebAssembly APIs.',
               'Folia-style Java plugin support via the PatchBukkit bridge is in development — see the Plugins page.',
+              'For older Java clients, community proxies and protocol-translation layers are the usual workaround; none are bundled with Vantage.',
             ],
           },
         ],
@@ -393,15 +395,40 @@ cargo test`,
         blocks: [
           {
             type: 'paragraph',
-            text: 'Settings are stored in human-readable TOML files instead of legacy Java server.properties. You can toggle features such as compression, encryption, query, MSMP, proxy forwarding, and gameplay options directly from config.',
+            text: 'Settings are stored in human-readable TOML files instead of legacy Java server.properties. On first launch the server generates the full set of files next to the binary. The complete option reference lives in the pumpkin-config crate in the repository — this page covers the areas you will touch most.',
           },
           {
             type: 'list',
             items: [
+              'Files are grouped by domain: networking/proxy, world, gameplay, logging, plugins, whitelist, op list, resource pack, server links, telemetry, and update checker.',
+              'Toggle features such as compression, encryption, query, MSMP, and proxy forwarding directly from config.',
               'Disable unnecessary features to reduce overhead on specialized servers.',
               'In Vantage’s parity branches, April Fools chat changes are disabled by default.',
               'Chunk storage formats supported by upstream Pumpkin include Vanilla, Linear, and Pump.',
             ],
+          },
+        ],
+      },
+      {
+        heading: 'Common Settings',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Area', 'What it controls'],
+            rows: [
+              ['Server basics', 'Server name, MOTD, max players, view distance, online-mode authentication'],
+              ['Networking', 'Bind address/port, compression, encryption, query, proxy forwarding (HAProxy, Velocity, BungeeCord, BungeeGuard)'],
+              ['World', 'Level name, seed, game mode defaults, difficulty, gamerules-facing options'],
+              ['Gameplay', 'PVP, hunger, damage, fun toggles such as April Fools chat'],
+              ['Logging', 'Log levels and destinations for server diagnostics'],
+              ['Plugins', 'Plugin directory, admission policy, and which plugins may load'],
+            ],
+          },
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'After editing',
+            text: 'Restart the server (or use the reload command where supported) after changing TOML files. Keep backups of your config and world before upgrading branches.',
           },
         ],
       },
@@ -459,13 +486,398 @@ cargo test`,
               ['Velocity', 'Supported', 'Recommended modern forwarding for Java Edition networks'],
               ['BungeeCord', 'Supported', 'Legacy IP and UUID forwarding'],
               ['BungeeGuard', 'Supported', 'Token-authenticated BungeeCord forwarding'],
+              ['HAProxy', 'Supported', 'TCP-level forwarding via the networking.proxy.haproxy config section'],
             ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Proxy settings live under the networking.proxy section of the generated TOML configuration. Each supported proxy has its own enabled flag and forwarding options — enable exactly one mode per backend and match the secret/token on both sides.',
           },
           {
             type: 'callout',
             variant: 'warning',
             title: 'Security',
-            text: 'Always firewall backend server ports so clients can only connect through your trusted proxy instance.',
+            text: 'Always firewall backend server ports so clients can only connect through your trusted proxy instance. Never expose a proxy-forwarding backend directly to the internet.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'regions',
+    group: 'Vantage Improvements',
+    title: 'Regionized Multithreading & PatchBukkit',
+    lead: 'The newest Vantage work: Folia-style parallel region ticking and a bridge for Folia-style Java plugins — in development on feature/folia-native-regions.',
+    sections: [
+      {
+        heading: 'What changes for players',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Classic Minecraft servers tick the entire world on one thread. Folia-style regionization splits the world into regions that tick in parallel, so crowded areas no longer stall the whole server. Vantage is bringing the same idea to its Rust codebase through a region task scheduler.',
+          },
+          {
+            type: 'list',
+            items: [
+              'World work is dispatched per-region instead of one global tick queue.',
+              'Entity jobs track live instance identity and transfer correctly across dimension changes.',
+              'A WIT 0.2 scheduler API lets WASM plugins schedule work on regions.',
+              'An opt-in Java region bridge connects the scheduler to JVM plugin callbacks.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'PatchBukkit (Java plugins)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'PatchBukkit is the companion bridge that aims to run Folia-style Java plugins — plugins that declare folia: true — on Vantage. It pairs a Rust native library with a Java runtime layer (region task bridge, plugin admission filtering, virtual channel pipeline).',
+          },
+          {
+            type: 'callout',
+            variant: 'warning',
+            title: 'Status',
+            text: 'Both features are in active development and verification. They are not ready for production worlds — always test on a copy of your world first.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'changelog',
+    group: 'Vantage Improvements',
+    title: 'Changelog',
+    lead: 'What each Vantage phase changed, newest first.',
+    sections: [
+      {
+        heading: 'In development — Phase 4.7',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Chunk delivery and plugin compatibility hardening on feature/folia-native-regions.',
+              'Folia-style region task scheduling and PatchBukkit Java plugin bridge.',
+              'Upstream Pumpkin integration through master 782b55bc5.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Phase 4 — Entity AI & Spawning (feature/entity-ai-spawning)',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Mob, trial, and minecart spawners; natural spawning rules.',
+              'Villager brain/POI behaviors: jobs, beds, farming, composters.',
+              'Pathfinding evaluators (walk, fly, amphibious) and goal selection.',
+              'Entity lifecycle tests, AI benchmarks, WIT 0.2 recipe packet compatibility.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Phase 3 — Redstone & Block Physics (feature/redstone-block-physics)',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Redstone wire, torches, repeaters, observers, dispensers aligned with Java.',
+              'Pistons, moving blocks, falling blocks, TNT explosions, fluid flow.',
+              'Merged upstream security hardening (packet and plugin validation).',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Phase 2 — Inventory Integrity (feature/inventory-integrity)',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Item loss/duplication fixes across clicks, crafting, cooking, dispensers.',
+              'Recipe book persistence and ghost recipe displays.',
+              'Stale container close handling and death item retention.',
+              'Native plugin API bumped to version 16.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Phase 1 — Vanilla Gameplay Parity (feature/vanilla-gameplay-parity)',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Tick scheduling, freeze and sprint cancellation, tick limits.',
+              'Raid and Bad Omen behavior aligned with Java Edition.',
+              'Cake, chest, farmland, hopper, comparator, and observer fixes.',
+              'Sleep threshold and April Fools chat defaults.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'plugin-development',
+    group: 'Server & Ecosystem',
+    title: 'Writing Plugins',
+    lead: 'How to extend Vantage with WASM (WIT 0.2) or native Rust plugins.',
+    sections: [
+      {
+        heading: 'Two plugin runtimes',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Runtime', 'Technology', 'License', 'Best for'],
+            rows: [
+              ['WASM', 'WebAssembly Component Model, WIT 0.2, WASI, Wasmtime', 'MIT OR Apache-2.0 (plugin API crates)', 'Sandboxed plugins, multi-language SDKs'],
+              ['Native', 'Rust plugin API (versioned, currently 16+)', 'MIT OR Apache-2.0 (plugin API crates)', 'Maximum performance, deep server access'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'The server itself is GPL-3.0, but the plugin API crates (pumpkin-plugin-api, pumpkin-plugin-wit, pumpkin-plugin-utils) are dual-licensed MIT OR Apache-2.0 so plugin authors keep flexibility.',
+          },
+        ],
+      },
+      {
+        heading: 'Getting started',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Clone the repository and read crates/pumpkin-plugin-api for the SDK surface and crates/pumpkin-plugin-wit for the component interfaces.',
+              'Drop built plugin artifacts into the plugins/ directory next to the server binary.',
+              'Use the /plugins command in-game to list loaded plugins and /plugin for plugin management.',
+              'Plugin admission is policy-controlled: undeclared or unsigned plugins may be rejected — check the plugin config section and server logs.',
+            ],
+          },
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'Scheduling on regions',
+            text: 'On feature/folia-native-regions builds, plugins can schedule work through the WIT scheduler API onto world regions — the same model Folia-style Java plugins will use.',
+          },
+        ],
+      },
+      {
+        heading: 'Java plugins',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Java .jar plugins (Bukkit/Spigot/Paper/Fabric) do not run on release builds today. The PatchBukkit bridge targeting Folia-style plugins (folia: true) is in development — see Regionized Multithreading & PatchBukkit.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'commands',
+    group: 'Reference',
+    title: 'Commands',
+    lead: 'The built-in command set, grouped by purpose. Names follow Minecraft conventions; some commands have aliases.',
+    sections: [
+      {
+        heading: 'Server & administration',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'stop — shut down the server; save-all / save-off / save-on — world saving control',
+              'reload — reload configuration and datapacks where supported',
+              'op, deop — manage server operators; whitelist — manage the whitelist',
+              'ban, ban-ip, banlist, pardon, pardon-ip — player bans',
+              'kick — disconnect a player; plugins, plugin — plugin management',
+              'tps, perf, tick — performance and tick diagnostics; seed — world seed',
+              'pumpkin — Pumpkin-specific utilities; help — command help',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Players & teleportation',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'teleport — move players/entities; spreadplayers — scatter players across an area',
+              'waypoint — navigation waypoints; transfer — transfer players between servers',
+              'spectate — spectate another entity; ride — mount/dismount; return — return to previous location',
+              'me, msg, tellraw, teammsg, say — chat and messaging',
+              'list — online players; setidletimeout — AFK kick timer',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'World & blocks',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'setblock, fill, fillbiome, place, clone, rotate — block manipulation',
+              'forceload — keep chunks loaded; locate — find structures/biomes',
+              'setworldspawn, spawnpoint — spawn management; worldborder — world border',
+              'time, weather, difficulty, defaultgamemode, gamemode, gamerule — world rules',
+              'datapack, function, schedule, execute, test — datapack and automation tools',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Items, entities & effects',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'give, clear, item — inventory control; enchant, damage — item modification',
+              'effect, attribute, experience — status and stats; loot — loot generation',
+              'summon, kill — entity control; raid — raid control',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Scoreboard, data & visuals',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'scoreboard, team, tag — scoreboard and teams; bossbar — boss bars',
+              'advancement, recipe — unlock tracking; data — NBT inspection',
+              'particle, playsound, stopsound, posteffect, title — client effects',
+              'compute, dialog, trigger, random, swing, debug — utility commands',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'faq',
+    group: 'Getting Started',
+    title: 'FAQ & Troubleshooting',
+    lead: 'Common questions when running a Vantage server.',
+    sections: [
+      {
+        heading: 'Getting started',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Which Minecraft version do I need? Java Edition 26.4.1 exactly — Vantage supports a single protocol version today.',
+              'Where are my config files? Generated as TOML files next to the server binary on first launch.',
+              'Where is my world? In the world directory next to the binary (level name configurable).',
+              'Can Bedrock players join? Bedrock support is inherited from Pumpkin and still a work in progress.',
+              'Do I need to accept the EULA? Vantage is a community project, not affiliated with Mojang or Microsoft. You are responsible for complying with Minecraft’s EULA when running a server.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Operations',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'How do I back up? Stop the server (or run save-all), then copy the world folder and your config files.',
+              'How do I update? git pull on your branch, cargo build --release, restart. World formats include Vanilla, Linear, and Pump.',
+              'How do I let friends join? Forward TCP port 25565 on your router, or run behind a proxy (Velocity recommended).',
+              'Why can’t my plugin load? Check the plugins config section for admission policy, verify the artifact format (WASM component or native Rust), and read the server log.',
+              'Why can’t older clients join? Only protocol 26.4.1 is supported. Protocol-translation proxies are a community workaround, not bundled.',
+              'Is it safe for production? Feature branches are experimental — always back up worlds and test on copies first.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'performance',
+    group: 'Reference',
+    title: 'Performance',
+    lead: 'Measured results from Vantage benchmark runs. All figures are from synthetic test fixtures — they are not production guarantees.',
+    sections: [
+      {
+        heading: 'Entity AI benchmark (Phase 4)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Release build, Intel Core i5-14400F, Rust 1.100.1, LTO enabled, 6 Rayon threads. Persistent cows spaced four blocks apart, 20 warmup + 50 measured ticks, one warmup path pass + three measured passes per cow.',
+          },
+          {
+            type: 'table',
+            headers: ['Mobs', 'Mean ms/tick', 'P95 ms/tick', 'Max ms/tick', 'CPU ms/tick', 'Working set MiB', 'ms/path pass'],
+            rows: [
+              ['100', '0.49', '0.75', '1.2', '3.85', '23.33', '2.67'],
+              ['500', '1.66', '2.51', '4.02', '17.71', '30.52', '17.31'],
+              ['1,000', '3.67', '6.61', '11.13', '26.15', '38.86', '24.04'],
+              ['5,000', '17.32', '23.37', '32.26', '83.33', '102.26', '119.67'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'No tick exceeded the 50 ms budget across 600 samples in release runs. At 5,000 mobs the batch pathfinding pass exceeded 50 ms in every run — simultaneous path requests are the scaling limit to watch.',
+          },
+        ],
+      },
+      {
+        heading: 'Region task queue (Phase 4.6.6)',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: '51 samples per case; times are median / P95 in ms for one batch including scheduling, 25% cancellation, two drains and cleanup.',
+          },
+          {
+            type: 'table',
+            headers: ['Tasks', 'Dispersed', 'Single chunk', 'Single chunk, 8 workers'],
+            rows: [
+              ['100', '0.114 / 0.142', '0.044 / 0.050', '0.593 / 1.249'],
+              ['1,000', '0.592 / 0.995', '0.289 / 0.302', '1.888 / 2.836'],
+              ['10,000', '6.905 / 10.145', '13.676 / 14.960', '23.294 / 34.421'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Peak process RSS was 23,660 KiB. Results exclude world ticks, chunk pins and plugin execution — they cannot establish TPS or a speedup over Paper.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'comparison',
+    group: 'Reference',
+    title: 'How Vantage Compares',
+    lead: 'Where Vantage sits among Minecraft server implementations.',
+    sections: [
+      {
+        heading: 'Server implementations',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['Server', 'Language', 'World ticking', 'Plugin API', 'MC versions'],
+            rows: [
+              ['Vantage', 'Rust', 'Regionized (Folia-style, in development)', 'WASM (WIT 0.2) + native Rust; Java bridge in development', 'Java 26.4.1'],
+              ['Paper', 'Java', 'Single main thread', 'Bukkit/Spigot/Paper API', 'Multiple'],
+              ['Folia', 'Java', 'Regionized regions', 'Bukkit API with folia: true requirement', 'Multiple'],
+              ['Purpur', 'Java', 'Single main thread', 'Bukkit/Spigot/Paper API + extras', 'Multiple'],
+              ['Leaf', 'Java', 'Regionized (Folia fork)', 'Folia-compatible Bukkit API', 'Multiple'],
+              ['Vanilla', 'Java', 'Single main thread', 'None', 'Single per jar'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Vantage differs from the Java servers in language and plugin model: it is a Rust server with WASM and native plugins, chasing vanilla behavior parity plus Folia-style parallel ticking. It currently supports one Minecraft protocol version, where the Java servers track many.',
+          },
+          {
+            type: 'callout',
+            variant: 'info',
+            title: 'Choose Vantage if',
+            text: 'You want a Rust server, vanilla-faithful gameplay fixes, WASM/native plugins, and are comfortable building from source while the project is in active development.',
           },
         ],
       },

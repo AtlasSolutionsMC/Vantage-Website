@@ -177,6 +177,14 @@ export const PHASES: PhaseSummary[] = [
     summary:
       'Improves mob spawners, trial spawners, natural spawning, pathfinding, and villager brain/POI behaviors. Adds entity lifecycle tests, AI benchmarks, Clippy cleanups, and WIT 0.2 recipe packet compatibility.',
   },
+  {
+    title: 'Regionized multithreading',
+    phase: 'Phase 4.7',
+    docSlug: 'regions',
+    branch: 'feature/folia-native-regions',
+    summary:
+      'Folia-style parallel region ticking through a region task scheduler, a WIT 0.2 scheduler API for WASM plugins, and the PatchBukkit bridge for Folia-style Java plugins — in active development and verification.',
+  },
 ];
 
 export interface ProjectGoal {
