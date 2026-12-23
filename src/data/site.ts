@@ -43,7 +43,7 @@ export const BRANCHES: BranchInfo[] = [
     highlights: [
       'Includes Phases 1–4 gameplay, inventory, redstone, and entity AI work',
       'Region task scheduler: world ticking split into parallel regions, Folia-style',
-      'PatchBukkit bridge bringing Folia-style Java plugin support — in development',
+      'PatchBukkit bridge bringing Folia-style Java plugin support (in development)',
       'WIT 0.2 plugin scheduler API for WASM plugins',
     ],
     command: `git clone -b feature/folia-native-regions https://github.com/AtlasSolutionsMC/Vantage.git
@@ -183,7 +183,51 @@ export const PHASES: PhaseSummary[] = [
     docSlug: 'regions',
     branch: 'feature/folia-native-regions',
     summary:
-      'Folia-style parallel region ticking through a region task scheduler, a WIT 0.2 scheduler API for WASM plugins, and the PatchBukkit bridge for Folia-style Java plugins — in active development and verification.',
+      'Folia-style parallel region ticking through a region task scheduler, a WIT 0.2 scheduler API for WASM plugins, and the PatchBukkit bridge for Folia-style Java plugins. In active development and verification.',
+  },
+];
+
+export interface ComparisonRow {
+  feature: string;
+  vantage: string;
+  paper: string;
+}
+
+export const COMPARISON: ComparisonRow[] = [
+  {
+    feature: 'Implementation',
+    vantage: 'Rust: Tokio async + Rayon parallelism',
+    paper: 'Java: single main-thread tick loop',
+  },
+  {
+    feature: 'World ticking',
+    vantage: 'Regionized, Folia-style parallel regions: in development',
+    paper: 'Single global tick on the main thread',
+  },
+  {
+    feature: 'Plugin APIs',
+    vantage: 'WASM components (WIT 0.2, WASI) + native Rust plugins',
+    paper: 'Java plugins on the Bukkit/Spigot/Paper API',
+  },
+  {
+    feature: 'Java plugin compatibility',
+    vantage: 'In development: PatchBukkit bridge for folia: true plugins',
+    paper: 'Native .jar plugin support',
+  },
+  {
+    feature: 'Minecraft versions',
+    vantage: 'Java Edition 26.4.1 only',
+    paper: 'Multiple versions per release cycle',
+  },
+  {
+    feature: 'Gameplay parity work',
+    vantage: 'Dedicated phases: redstone/physics, inventory integrity, entity AI, spawning',
+    paper: 'Selective upstream fixes; gameplay via plugins',
+  },
+  {
+    feature: 'Built-in anti-cheat',
+    vantage: 'AltasAC: planned, bundled plugin based on Grim',
+    paper: 'Via third-party plugins (e.g. GrimAC)',
   },
 ];
 

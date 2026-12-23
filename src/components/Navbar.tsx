@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Download, ExternalLink, Menu, MessageCircle, X } from 'lucide-react';
+import { BookOpen, Download, ExternalLink, Home, Menu, MessageCircle, X } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { Logo } from './Logo';
 import { SITE } from '../data/site';
@@ -24,71 +24,72 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
       <div className="container navbar-inner">
         <a
           href="#/"
-          className="brand"
+          className="brand-mark"
+          aria-label={`${SITE.name} home`}
           onClick={(e) => {
             e.preventDefault();
             go('#/');
           }}
         >
-          <Logo size={34} />
-          <span>{SITE.name}</span>
+          <Logo size={30} />
         </a>
 
-        <nav className="nav-links" aria-label="Main navigation">
+        <nav className="nav-pill-group" aria-label="Main navigation">
           <a
             href="#/"
-            className={`nav-link ${route === 'home' ? 'active' : ''}`}
+            className={`nav-pill ${route === 'home' ? 'active' : ''}`}
             onClick={(e) => {
               e.preventDefault();
               go('#/');
             }}
           >
+            <Home size={14} />
             Home
           </a>
           <a
             href="#/docs/overview"
-            className={`nav-link ${route === 'docs' ? 'active' : ''}`}
+            className={`nav-pill ${route === 'docs' ? 'active' : ''}`}
             onClick={(e) => {
               e.preventDefault();
               go('#/docs/overview');
             }}
           >
-            <BookOpen size={15} />
+            <BookOpen size={14} />
             Docs
           </a>
           <a
             href="#/downloads"
-            className={`nav-link ${route === 'downloads' ? 'active' : ''}`}
+            className={`nav-pill ${route === 'downloads' ? 'active' : ''}`}
             onClick={(e) => {
               e.preventDefault();
               go('#/downloads');
             }}
           >
-            <Download size={15} />
+            <Download size={14} />
             Downloads
           </a>
+        </nav>
+
+        <div className="nav-right">
           <a
             href={SITE.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="nav-link"
+            className="nav-external"
           >
-            <GitHubIcon size={15} />
+            <GitHubIcon size={14} />
             GitHub
-            <ExternalLink size={12} />
+            <ExternalLink size={11} />
           </a>
           <a
             href={SITE.discordUrl}
             target="_blank"
             rel="noreferrer"
-            className="nav-link"
+            className="nav-external"
           >
-            <MessageCircle size={15} />
+            <MessageCircle size={14} />
             Discord
           </a>
-        </nav>
-
-        <div className="nav-actions">
           <button
             type="button"
             className="icon-btn mobile-menu-btn"
@@ -104,43 +105,47 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
       <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
         <a
           href="#/"
-          className={`nav-link ${route === 'home' ? 'active' : ''}`}
+          className={`mobile-drawer-link ${route === 'home' ? 'active' : ''}`}
           onClick={(e) => {
             e.preventDefault();
             go('#/');
           }}
         >
+          <Home size={16} />
           Home
         </a>
         <a
           href="#/docs/overview"
-          className={`nav-link ${route === 'docs' ? 'active' : ''}`}
+          className={`mobile-drawer-link ${route === 'docs' ? 'active' : ''}`}
           onClick={(e) => {
             e.preventDefault();
             go('#/docs/overview');
           }}
         >
-          <BookOpen size={15} />
+          <BookOpen size={16} />
           Docs
         </a>
         <a
           href="#/downloads"
-          className={`nav-link ${route === 'downloads' ? 'active' : ''}`}
+          className={`mobile-drawer-link ${route === 'downloads' ? 'active' : ''}`}
           onClick={(e) => {
             e.preventDefault();
             go('#/downloads');
           }}
         >
-          <Download size={15} />
+          <Download size={16} />
           Downloads
         </a>
+
+        <div className="mobile-drawer-divider" />
+
         <a
           href={SITE.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="nav-link"
+          className="mobile-drawer-link"
         >
-          <GitHubIcon size={15} />
+          <GitHubIcon size={16} />
           GitHub
           <ExternalLink size={12} />
         </a>
@@ -148,9 +153,9 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
           href={SITE.discordUrl}
           target="_blank"
           rel="noreferrer"
-          className="nav-link"
+          className="mobile-drawer-link"
         >
-          <MessageCircle size={15} />
+          <MessageCircle size={16} />
           Discord
         </a>
       </div>

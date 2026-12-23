@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import {
+  ArrowRight,
   CheckCircle2,
+  ChevronRight,
   Cpu,
   ExternalLink,
   GitBranch,
@@ -23,6 +25,7 @@ export function DownloadsPage({ onNavigate }: DownloadsPageProps) {
     <>
       <section className="page-header">
         <div className="container">
+          <span className="eyebrow">Source Builds</span>
           <h1>Downloads</h1>
           <p>
             Choose a Vantage branch to build from source. Prebuilt binaries can be tracked on
@@ -31,113 +34,132 @@ export function DownloadsPage({ onNavigate }: DownloadsPageProps) {
         </div>
       </section>
 
-      <section className="section">
+      <section className="downloads-section">
         <div className="container">
-          <div className="branch-tabs" role="tablist" aria-label="Select branch">
-            {BRANCHES.map((branch) => (
-              <button
-                key={branch.id}
-                type="button"
-                role="tab"
-                aria-selected={branch.id === active.id}
-                className={`branch-tab ${branch.id === active.id ? 'active' : ''}`}
-                onClick={() => setSelectedId(branch.id)}
-              >
-                <GitBranch size={15} />
-                <span>{branch.label}</span>
-              </button>
-            ))}
-          </div>
+          <div className="downloads-workbench">
+            <aside className="branch-rail" role="tablist" aria-label="Select branch">
+              <span className="branch-rail-label">Select branch</span>
+              {BRANCHES.map((branch) => {
+                const isActive = branch.id === active.id;
+                return (
+                  <button
+                    key={branch.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`branch-option ${isActive ? 'active' : ''}`}
+                    onClick={() => setSelectedId(branch.id)}
+                  >
+                    <div className="branch-option-top">
+                      <span className="branch-option-badge">{branch.badge}</span>
+                      <ChevronRight size={14} className="branch-option-arrow" aria-hidden="true" />
+                    </div>
+                    <span className="branch-option-name">
+                      <GitBranch size={13} />
+                      <span>{branch.label}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </aside>
 
-          <div className="download-card">
-            <div className="download-card-top">
-              <div>
-                <h2 style={{ margin: '0 0 6px', fontSize: '1.45rem', letterSpacing: '-0.02em' }}>
-                  Vantage <code>{active.label}</code>
-                </h2>
-                <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.96rem' }}>
-                  {active.description}
-                </p>
+            <div className="download-panel" role="tabpanel">
+              <div className="download-panel-header">
+                <div className="download-panel-title-row">
+                  <h2>{active.label}</h2>
+                  <span className={`status-pill ${active.isDev ? 'dev' : ''}`}>
+                    {active.badge}
+                  </span>
+                </div>
+                <p>{active.description}</p>
               </div>
-              <span className={`status-pill ${active.isDev ? 'dev' : ''}`}>
-                {active.badge}
-              </span>
-            </div>
 
-            <div className="download-meta">
-              <span>
-                <Package size={15} />
-                Version {SITE.version}
-              </span>
-              <span>
-                <Cpu size={15} />
-                Rust {SITE.rustVersion}
-              </span>
-              <span>
-                <Terminal size={15} />
-                Minecraft {SITE.mcVersion}
-              </span>
-            </div>
+              <div className="download-stats">
+                <div className="download-stat">
+                  <span className="download-stat-label">
+                    <Package size={12} />
+                    Version
+                  </span>
+                  <span className="download-stat-value">{SITE.version}</span>
+                </div>
+                <div className="download-stat">
+                  <span className="download-stat-label">
+                    <Cpu size={12} />
+                    Rust toolchain
+                  </span>
+                  <span className="download-stat-value">Rust {SITE.rustVersion}</span>
+                </div>
+                <div className="download-stat">
+                  <span className="download-stat-label">
+                    <Terminal size={12} />
+                    Minecraft
+                  </span>
+                  <span className="download-stat-value">Java {SITE.mcVersion}</span>
+                </div>
+              </div>
 
-            <CodeBlock title={`Build ${active.label}`} code={active.command} />
+              <div className="download-panel-body">
+                <CodeBlock title={`Build ${active.label}`} code={active.command} />
 
-            <ul className="changes-list" style={{ marginTop: 20 }}>
-              {active.highlights.map((item) => (
-                <li key={item}>
-                  <CheckCircle2 size={16} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+                <div className="highlights-box">
+                  <h3>Included in this branch</h3>
+                  <ul className="changes-list">
+                    {active.highlights.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={15} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 24 }}>
-              <a
-                href={`${SITE.githubUrl}/tree/${active.id}`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary btn-sm"
-              >
-                <GitHubIcon size={15} />
-                Browse Branch on GitHub
-                <ExternalLink size={13} />
-              </a>
-              <a
-                href={SITE.releasesUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary btn-sm"
-              >
-                GitHub Releases
-                <ExternalLink size={13} />
-              </a>
-              <a
-                href="#/docs/building"
-                className="btn btn-ghost btn-sm"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('#/docs/building');
-                }}
-              >
-                Build Guide
-              </a>
+              <div className="download-panel-foot">
+                <div className="download-panel-actions">
+                  <a
+                    href={`${SITE.githubUrl}/tree/${active.id}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <GitHubIcon size={14} />
+                    Browse Branch on GitHub
+                    <ExternalLink size={12} />
+                  </a>
+                  <a
+                    href={SITE.releasesUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    GitHub Releases
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+
+                <a
+                  href="#/docs/building"
+                  className="inline-arrow-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('#/docs/building');
+                  }}
+                >
+                  Build Guide
+                  <ArrowRight size={14} />
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="card">
-            <h3 style={{ marginBottom: 6 }}>Need the upstream reference?</h3>
-            <p>
-              Vantage is based on Pumpkin. You can inspect upstream commits, issues, and
-              releases at{' '}
-              <a
-                href={SITE.upstreamUrl}
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}
-              >
-                Pumpkin-MC/Pumpkin
-              </a>
-              .
-            </p>
+          <div className="upstream-strip">
+            <div>
+              <strong>Need the upstream reference?</strong> Vantage is based on Pumpkin. Inspect
+              upstream commits, issues, and releases on GitHub.
+            </div>
+            <a href={SITE.upstreamUrl} target="_blank" rel="noreferrer">
+              Pumpkin-MC/Pumpkin
+            </a>
           </div>
         </div>
       </section>

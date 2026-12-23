@@ -1,98 +1,215 @@
-import { BookOpen, Download, GitBranch, MessageCircle } from 'lucide-react';
-import { ECOSYSTEM_ITEMS, PHASES, PROJECT_GOALS, SITE } from '../data/site';
+import {
+  ArrowRight,
+  BookOpen,
+  Cpu,
+  Download,
+  Gauge,
+  MessageCircle,
+  Plug,
+  Radar,
+  ShieldCheck,
+} from 'lucide-react';
+import { CodeBlock } from '../components/CodeBlock';
+import { Logo } from '../components/Logo';
+import { ECOSYSTEM_ITEMS, COMPARISON, PROJECT_GOALS, SITE } from '../data/site';
+
+const GOAL_ICONS = [ShieldCheck, Gauge, Cpu, Plug, Radar];
 
 export function HomePage() {
   return (
     <>
-      <section className="container landscape">
-        <div>
-          <h1>Vantage</h1>
-          <h2>A Minecraft server written in Rust</h2>
-          <p>
-            Vantage builds on <a href={SITE.upstreamUrl}>Pumpkin</a> to bring redstone, raids,
-            inventories, block physics, and entity AI closer to vanilla Minecraft Java Edition.
-          </p>
-          <div className="start-links">
-            <a className="btn btn-primary" href="#/downloads">
-              <Download size={18} />
-              Downloads
-            </a>
-            <a className="btn btn-secondary" href="#/docs/overview">
-              <BookOpen size={18} />
-              Read docs
-            </a>
-            <a
-              className="btn btn-secondary"
-              href={SITE.discordUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <MessageCircle size={18} />
-              Join Discord
-            </a>
-          </div>
-          <small>
-            <GitBranch size={15} />
-            In development &middot; Java Edition {SITE.mcVersion} &middot; Folia-style regions in
-            development
-          </small>
-        </div>
-        <img
-          src="./grove.png"
-          width="1200"
-          height="1180"
-          alt="Floating block island with cherry trees and a waterfall"
-        />
-      </section>
+      <section className="hero">
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="container hero-inner">
+          <div className="hero-top">
+            <div className="hero-header">
+            <div className="hero-status-pill">
+              <span className="status-dot" aria-hidden="true" />
+              <span>In development</span>
+              <span className="hero-status-sep" aria-hidden="true">
+                /
+              </span>
+              <span>Java Edition {SITE.mcVersion}</span>
+              <span className="hero-status-sep" aria-hidden="true">
+                /
+              </span>
+              <span>Rust {SITE.rustVersion}</span>
+            </div>
 
-      <section className="differences">
-        <div className="container">
-          <h2>What changes in Vantage?</h2>
-          {PHASES.map((item) => (
-            <article key={item.branch}>
-              <div>
-                <h3>
-                  <a href={`#/docs/${item.docSlug}`}>{item.title}</a>
-                </h3>
-                <span className="phase-label">{item.phase}</span>
-              </div>
-              <div>
-                <p>{item.summary}</p>
-                <a href={`${SITE.githubUrl}/tree/${item.branch}`} target="_blank" rel="noreferrer">
-                  {item.branch}
+            <h1 className="hero-title">
+              A Minecraft server
+              <br />
+              engineered in <span className="hero-title-accent">Rust.</span>
+            </h1>
+
+            <p className="hero-lead">
+              Built on{' '}
+              <a href={SITE.upstreamUrl} target="_blank" rel="noreferrer">
+                Pumpkin
+              </a>{' '}
+             : vanilla-faithful Java gameplay, Folia-style regions in development.
+            </p>
+
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#/downloads">
+                <Download size={16} />
+                Downloads
+              </a>
+              <a className="btn btn-secondary" href="#/docs/overview">
+                <BookOpen size={16} />
+                Read docs
+              </a>
+              <a
+                className="btn btn-ghost"
+                href={SITE.discordUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle size={16} />
+                Join Discord
+              </a>
+            </div>
+            </div>
+
+            <div className="hero-specs" aria-label="Platform and runtime specifications">
+              {ECOSYSTEM_ITEMS.map((item) => (
+                <div key={item.label} className="hero-spec">
+                  <span className="hero-spec-label">{item.label}</span>
+                  <span className="hero-spec-value">{item.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="hero-showcase">
+            <div className="hero-terminal-pane">
+              <div className="hero-terminal-meta">
+                <span>Build from source with Cargo</span>
+                <a href="#/docs/building">
+                  Full build guide
+                  <ArrowRight size={13} />
                 </a>
               </div>
-            </article>
-          ))}
-          <p className="differences-note">
-            To try every fix so far, <a href="#/downloads">build the regionized branch</a>. Back up
-            your world before testing.
-          </p>
+              <CodeBlock title="Shell · master" code={SITE.buildCommand} />
+            </div>
+
+            <div className="hero-mark-pane">
+              <div className="hero-mark-frame">
+                <Logo size={64} />
+              </div>
+              <div className="hero-mark-facts">
+                <span className="hero-mark-caption">Current target</span>
+                <span className="hero-mark-version">v{SITE.version}</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="goals">
+      <section className="phases-section">
         <div className="container">
-          <h2>Project goals</h2>
-          <div className="goals-grid">
-            {PROJECT_GOALS.map((goal) => (
-              <div key={goal.title} className="goal-item">
-                <div className="goal-heading">
-                  <h3>{goal.title}</h3>
-                  {goal.status && <span className="goal-status">{goal.status}</span>}
-                </div>
-                <p>{goal.description}</p>
-              </div>
-            ))}
+          <div className="section-head-split">
+            <div className="section-head-copy">
+              <span className="eyebrow">Comparison</span>
+              <h2>Vantage vs Paper</h2>
+              <p>
+                How Vantage differs from the most widely used Minecraft server implementation:
+                written in Rust, chasing vanilla parity, with Folia-style regions in development.
+              </p>
+            </div>
+            <div className="section-side-note">
+              <a href="#/docs/comparison" className="inline-arrow-link">
+                Full comparison
+                <ArrowRight size={15} />
+              </a>
+              <p>Vantage, Paper, Folia, Purpur, Leaf and Vanilla side by side.</p>
+            </div>
           </div>
 
-          <div className="eco-strip" aria-label="Supported stack and platform details">
-            {ECOSYSTEM_ITEMS.map((item) => (
-              <div key={item.label} className="eco-item">
-                <span>{item.label}</span>
-                <strong>{item.value}</strong>
-              </div>
-            ))}
+          <div className="docs-table-wrap compare-table-wrap">
+            <table className="docs-table compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th className="compare-col-vantage">Vantage</th>
+                  <th>Paper</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON.map((row) => (
+                  <tr key={row.feature}>
+                    <td className="compare-feature">{row.feature}</td>
+                    <td className="compare-col-vantage">{row.vantage}</td>
+                    <td>{row.paper}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="goals-section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Roadmap</span>
+            <h2>Project goals</h2>
+            <p>
+              Core principles guiding Vantage today alongside larger architectural work currently
+              in development or planned.
+            </p>
+          </div>
+
+          <div className="goals-bento">
+            {PROJECT_GOALS.map((goal, index) => {
+              const Icon = GOAL_ICONS[index] ?? Cpu;
+              const isCore = !goal.status;
+              const isPlanned = goal.status?.toLowerCase() === 'planned';
+
+              return (
+                <article
+                  key={goal.title}
+                  className={`goal-card ${isCore ? 'goal-card-core' : 'goal-card-upcoming'}`}
+                >
+                  <div className="goal-card-top">
+                    <span className="goal-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    {goal.status && (
+                      <span className={`status-pill ${isPlanned ? 'neutral' : 'ember'}`}>
+                        {goal.status}
+                      </span>
+                    )}
+                  </div>
+                  <h3>{goal.title}</h3>
+                  <p>{goal.description}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta-section">
+        <div className="container">
+          <div className="cta-panel">
+            <div>
+              <h2>Ready to test a branch?</h2>
+              <p>
+                Pick a development phase on the downloads page to grab the exact clone and build
+                command, or browse the docs for setup and benchmark notes.
+              </p>
+            </div>
+            <div className="cta-actions">
+              <a href="#/downloads" className="btn btn-primary">
+                <Download size={16} />
+                View downloads
+              </a>
+              <a href="#/docs/building" className="btn btn-secondary">
+                Build guide
+                <ArrowRight size={15} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
